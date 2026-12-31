@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "player-profiler",
+  "version": "${version}",
+  "name": "Player Profiler",
+  "description": "Profiles the players you meet (by UUID): mouse sensitivity, ping, online times, chat style and play style. Links likely alt accounts. Everything stays on this computer.",
+  "icon": "assets/player-profiler/icon.png",
+  "authors": ["Avalenced"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.profiler.PlayerProfilerMod"],
+    "modmenu": ["dev.profiler.gui.ModMenuEntry"]
+  },
+  "mixins": ["player-profiler.mixins.json"],
+  "depends": {
+    "java": ">=${jdk_version}",
+    "minecraft": "${mc_version}",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

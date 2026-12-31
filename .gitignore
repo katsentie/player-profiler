@@ -1,0 +1,12 @@
+.gradle/
+build/
+out/
+run/
+.idea/
+*.iml
+.vscode/
+trainer-cache/
+logs/
+
+# Written by `gradlew train`; lists real player names, so it stays local
+TRAINING-REPORT.md
