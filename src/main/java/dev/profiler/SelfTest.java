@@ -194,7 +194,7 @@ final class SelfTest {
         return mc.gui.screen() == null ? "no screen" : mc.gui.screen().getClass().getSimpleName();
     }
 
-    /** Moves the OS cursor to a GUI position; SDL reports the motion, so MouseHandler sees it like a real move. */
+    /** Moves the OS cursor to a GUI position; GLFW reports the motion, so MouseHandler sees it like a real move. */
     private static double qx, qy;
 
     private static void warp(Minecraft mc, double gx, double gy) {
@@ -203,7 +203,7 @@ final class SelfTest {
         if (QUIET) return;
         try {
             double sc = mc.getWindow().getGuiScale();
-            org.lwjgl.sdl.SDLMouse.SDL_WarpMouseInWindow(mc.getWindow().handle(), (float) (gx * sc), (float) (gy * sc));
+            org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().handle(), gx * sc, gy * sc);
         } catch (Throwable t) {
             PlayerProfilerMod.LOG.warn("[Player Profiler] SELFTEST warp failed", t);
         }
@@ -217,16 +217,12 @@ final class SelfTest {
         warp(mc, c[0], c[1]);
     }
 
-    /** Left button press (1) or release (0), through the game's own mouse handler. */
+    /** Left button press (1) or release (0), as the event the screen gets from a real click. */
     private static void button(Minecraft mc, int action) {
-        if (QUIET) {    // the event a real click becomes, without the real pointer
-            var s = mc.gui.screen();
-            if (s == null) return;
-            var e = new net.minecraft.client.input.MouseButtonEvent(qx, qy, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0));
-            if (action == 1) s.mouseClicked(e, false); else s.mouseReleased(e);
-            return;
-        }
-        mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0), action);
+        var s = mc.gui.screen();
+        if (s == null) return;
+        var e = new net.minecraft.client.input.MouseButtonEvent(qx, qy, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0));
+        if (action == 1) s.mouseClicked(e, false); else s.mouseReleased(e);
     }
 
     /** Clicks the button with this label on the open screen, through the screen's own click handling. */

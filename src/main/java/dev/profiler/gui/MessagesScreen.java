@@ -113,10 +113,8 @@ public final class MessagesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX();
-        int my = g.mouseY();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+        super.extractRenderState(g, mx, my, a);
         rescue.frame(this, mx, my);
         int l = panelL();
         Widgets.head(g, uuid, l, 6, 32);

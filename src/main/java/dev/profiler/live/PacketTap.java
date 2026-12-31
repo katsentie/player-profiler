@@ -6,7 +6,7 @@ import net.minecraft.network.protocol.game.ClientboundBundlePacket;
 import net.minecraft.network.protocol.game.ClientboundDamageEventPacket;
 import net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket;
 import net.minecraft.network.protocol.game.ClientboundPlayerChatPacket;
-import net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket;
+import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 
 import java.util.UUID;
@@ -50,9 +50,9 @@ public final class PacketTap {
     private static void one(Packet<?> packet) {
         Object ev = null;
         if (packet instanceof ClientboundEntityPositionSyncPacket p) {
-            ev = new Sync(p.id(), p.yRot(), p.xRot(), System.currentTimeMillis());
-        } else if (packet instanceof ClientboundSwingAnimationPacket p) {
-            ev = new Swing(p.entityId());
+            ev = new Sync(p.id(), p.values().yRot(), p.values().xRot(), System.currentTimeMillis());
+        } else if (packet instanceof ClientboundAnimatePacket p) {
+            if (p.getAction() == ClientboundAnimatePacket.SWING_MAIN_HAND || p.getAction() == ClientboundAnimatePacket.SWING_OFF_HAND) ev = new Swing(p.getId());
         } else if (packet instanceof ClientboundDamageEventPacket p) {
             ev = new Damage(p.entityId(), p.sourceCauseId());
         } else if (packet instanceof ClientboundSystemChatPacket p) {

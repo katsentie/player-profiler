@@ -15,7 +15,7 @@ repositories {
 dependencies {
     minecraft(libs.minecraft)
     // Mod Menu: optional, only compiled against (its entrypoint is only loaded when Mod Menu is installed)
-    compileOnly("com.terraformersmc:modmenu:22.0.0-rc.3")
+    compileOnly("com.terraformersmc:modmenu:20.0.5")
     implementation(libs.fabric.loader)
     implementation(libs.fabric.api)
 }
@@ -86,7 +86,7 @@ tasks {
     processResources {
         val propertyMap = mapOf(
             "version" to project.version,
-            "mc_version" to "~" + libs.versions.minecraft.get(),
+            "mc_version" to libs.versions.minecraft.range.get(),
             "jdk_version" to libs.versions.jdk.get()
         )
         inputs.properties(propertyMap)

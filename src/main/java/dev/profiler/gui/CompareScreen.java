@@ -62,10 +62,8 @@ public final class CompareScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX();
-        int my = g.mouseY();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float tick) {
+        super.extractRenderState(g, mx, my, tick);
         rescue.frame(this, mx, my);
         int l = panelL(), r = l + panelW();
         Widgets.head(g, Text.uuid(a.uuid), l, 6, 32);

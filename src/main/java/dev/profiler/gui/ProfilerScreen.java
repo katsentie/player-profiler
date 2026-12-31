@@ -352,10 +352,8 @@ public final class ProfilerScreen extends Screen {
     // ------------------------------------------------------------------------------------------ render
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX();
-        int my = g.mouseY();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+        super.extractRenderState(g, mx, my, a);
         rescue.frame(this, mx, my);
         g.centeredText(font, Component.literal("Player Profiler"), width / 2, 8, 0xFFFFFFFF);
         if (tab == Tab.PLAYERS && hidden > 0)

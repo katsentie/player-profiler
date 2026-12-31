@@ -29,8 +29,8 @@ public final class Keys {
 
     public static void register() {
         KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("player-profiler", "main"));
-        openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.player-profiler.open_gui", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), cat));
-        lookAt = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.player-profiler.look_at", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), cat));
+        openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.player-profiler.open_gui", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), cat));
+        lookAt = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.player-profiler.look_at", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), cat));
     }
 
     /** Client thread, every tick. */

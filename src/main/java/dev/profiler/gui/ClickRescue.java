@@ -5,8 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
-import org.lwjgl.sdl.SDLMouse;
-import org.lwjgl.sdl.SDLVideo;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * Left clicks that never reach the screen as an event get replayed from the raw button state.
@@ -14,14 +13,14 @@ import org.lwjgl.sdl.SDLVideo;
  * <p>Added when real clicks on rows did nothing. The cause was the rows looking for button 0 while the game
  * sends 1 for left, not another mod; that is fixed (2026-12-22) and this stays only as a fallback. If the log
  * never shows a replay again it can go.
- * Each frame this reads the left button straight from SDL. A press with no matching {@code mouseClicked}
+ * Each frame this reads the left button straight from GLFW. A press with no matching {@code mouseClicked}
  * a few frames later is sent to the screen as a normal click, and logged so the culprit can be found.
  */
 public final class ClickRescue {
     /** Self-test only: stands in for the physical left button. */
     public static volatile java.util.function.BooleanSupplier testButton;
 
-    /** 1 since the game moved to SDL (it was 0 before). */
+    /** The left button, as this version of the game numbers it. */
     static final int LEFT = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT;
 
     private static final int SETTLE_FRAMES = 3;
@@ -45,14 +44,13 @@ public final class ClickRescue {
             if (t != null) {
                 down = t.getAsBoolean();
             } else {
-                // SDL's button state also follows clicks made in other windows: only trust it while this
-                // window has the keyboard focus and the pointer is over it
+                // only trust the button state while this window has the focus and the pointer is over it
                 Minecraft mc = Minecraft.getInstance();
                 long win = mc.getWindow().handle();
                 down = mc.isWindowActive()
-                    && (SDLVideo.SDL_GetWindowFlags(win) & SDLVideo.SDL_WINDOW_INPUT_FOCUS) != 0
-                    && SDLMouse.SDL_GetMouseFocus() == win
-                    && (SDLMouse.nSDL_GetMouseState(0L, 0L) & SDLMouse.SDL_BUTTON_LMASK) != 0;
+                    && GLFW.glfwGetWindowAttrib(win, GLFW.GLFW_FOCUSED) == GLFW.GLFW_TRUE
+                    && GLFW.glfwGetWindowAttrib(win, GLFW.GLFW_HOVERED) == GLFW.GLFW_TRUE
+                    && GLFW.glfwGetMouseButton(win, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
             }
         } catch (Throwable t) {
             return;
