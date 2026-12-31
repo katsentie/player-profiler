@@ -91,9 +91,7 @@ public final class Widgets {
         private double maxScroll() { return Math.max(0, rows.size() * H - (getHeight() - headerH())); }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor g) {
-            int mx = g.mouseX();
-            int my = g.mouseY();
+        protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
             Font font = Minecraft.getInstance().font;
             int l = getX(), t = getY(), r = l + getWidth(), b = t + getHeight();
             g.fill(l, t, r, b, 0x88000000);
@@ -218,7 +216,7 @@ public final class Widgets {
         private double maxScroll() { return Math.max(0, wrapped.size() * 10 + 8 - getHeight()); }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor g) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
             Font font = Minecraft.getInstance().font;
             int l = getX(), t = getY(), r = l + getWidth(), b = t + getHeight();
             g.fill(l, t, r, b, 0x88000000);

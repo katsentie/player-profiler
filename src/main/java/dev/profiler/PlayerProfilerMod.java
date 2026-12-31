@@ -197,7 +197,7 @@ public final class PlayerProfilerMod implements ClientModInitializer {
         Minecraft mc = Minecraft.getInstance();
         mc.execute(() -> {
             try {
-                if (mc.gui != null) mc.gui.hud.getChat().addClientSystemMessage(c);
+                if (mc.gui != null) mc.gui.getChat().addClientSystemMessage(c);
             } catch (Throwable t) {
                 LOG.info("[Player Profiler] {}", c.getString());
             }

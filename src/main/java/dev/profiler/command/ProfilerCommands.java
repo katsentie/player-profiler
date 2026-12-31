@@ -135,7 +135,7 @@ public final class ProfilerCommands {
             return noProfile(a == null ? an : bn);
         }
         var mc = net.minecraft.client.Minecraft.getInstance();
-        mc.execute(() -> mc.execute(() -> mc.gui.setScreen(b == null ? new dev.profiler.gui.PlayerScreen(null, a) : new dev.profiler.gui.CompareScreen(null, a, b))));
+        mc.execute(() -> mc.execute(() -> mc.setScreen(b == null ? new dev.profiler.gui.PlayerScreen(null, a) : new dev.profiler.gui.CompareScreen(null, a, b))));
         return 1;
     }
 
@@ -146,14 +146,14 @@ public final class ProfilerCommands {
             return noProfile(name);
         }
         var mc = net.minecraft.client.Minecraft.getInstance();
-        mc.execute(() -> mc.execute(() -> mc.gui.setScreen(new dev.profiler.gui.MessagesScreen(null, p, null))));
+        mc.execute(() -> mc.execute(() -> mc.setScreen(new dev.profiler.gui.MessagesScreen(null, p, null))));
         return 1;
     }
 
     private static int gui() {
         var mc = net.minecraft.client.Minecraft.getInstance();
         // a screen opened while the chat screen is closing would be closed with it: open it next tick
-        mc.execute(() -> mc.execute(() -> mc.gui.setScreen(new dev.profiler.gui.ProfilerScreen(null))));
+        mc.execute(() -> mc.execute(() -> mc.setScreen(new dev.profiler.gui.ProfilerScreen(null))));
         return 1;
     }
 

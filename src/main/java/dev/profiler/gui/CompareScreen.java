@@ -49,7 +49,7 @@ public final class CompareScreen extends Screen {
             var groups = PlayerProfilerMod.store().groups;
             if (one) groups.leave(b.uuid); else groups.join(a.uuid, b.uuid);
             PlayerProfilerMod.saveSoon();
-            minecraft.gui.setScreen(new CompareScreen(parent, a, b));
+            minecraft.setScreen(new CompareScreen(parent, a, b));
         }).bounds(x + 3 * (bw + 4), height - 26, bw, 20).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
             one ? "Take " + b.currentName() + " out of this person's confirmed accounts" : "Mark these two (and anyone already confirmed with either) as one person"))).build());
         addRenderableWidget(Button.builder(Component.literal("Back"), btn -> onClose()).bounds(x, height - 26, bw, 20).build());
@@ -58,14 +58,12 @@ public final class CompareScreen extends Screen {
     }
 
     private void open(PlayerProfile p) {
-        Minecraft.getInstance().gui.setScreen(new PlayerScreen(this, p));
+        Minecraft.getInstance().setScreen(new PlayerScreen(this, p));
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX();
-        int my = g.mouseY();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float tick) {
+        super.extractRenderState(g, mx, my, tick);
         rescue.frame(this, mx, my);
         int l = panelL(), r = l + panelW();
         Widgets.head(g, Text.uuid(a.uuid), l, 6, 32);
@@ -97,6 +95,6 @@ public final class CompareScreen extends Screen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().gui.setScreen(parent);
+        Minecraft.getInstance().setScreen(parent);
     }
 }

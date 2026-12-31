@@ -54,23 +54,23 @@ final class SelfTest {
         }
         switch (ticks) {
             case 100 -> {
-                mc.gui.setScreen(ProfilerScreen.onTab(null, "PLAYERS"));
-                net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents.allowMouseClick(mc.gui.screen()).register((screen, click) -> {
+                mc.setScreen(ProfilerScreen.onTab(null, "PLAYERS"));
+                net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents.allowMouseClick(mc.screen).register((screen, click) -> {
                     if (!swallow) return true;
                     log.info("[Player Profiler] SELFTEST RESCUE swallowed a click at {},{}", (int) click.x(), (int) click.y());
                     return false;
                 });
             }
-            case 110 -> warp(mc, mc.gui.screen().width / 2.0, 46 + 26 + 13 + 12);
+            case 110 -> warp(mc, mc.screen.width / 2.0, 46 + 26 + 13 + 12);
             case 115 -> { swallow = true; fakeDown = true; button(mc, 1); }
             case 118 -> { fakeDown = false; button(mc, 0); swallow = false; }
             case 140 -> log.info("[Player Profiler] SELFTEST RESCUE swallowed click on first row -> {}", name(mc));
-            case 150 -> mc.gui.setScreen(ProfilerScreen.onTab(null, "PLAYERS"));
-            case 160 -> warp(mc, mc.gui.screen().width / 2.0, 46 + 26 + 13 + 12);
+            case 150 -> mc.setScreen(ProfilerScreen.onTab(null, "PLAYERS"));
+            case 160 -> warp(mc, mc.screen.width / 2.0, 46 + 26 + 13 + 12);
             case 165 -> { fakeDown = true; button(mc, 1); }
             case 168 -> { fakeDown = false; button(mc, 0); }
             case 190 -> {
-                Object s = mc.gui.screen();
+                Object s = mc.screen;
                 Object parent = null;
                 if (s instanceof PlayerScreen) try {
                     var f = PlayerScreen.class.getDeclaredField("parent"); f.setAccessible(true); parent = f.get(s);
@@ -104,11 +104,11 @@ final class SelfTest {
         }
         ProfileStore st = PlayerProfilerMod.store();
         switch (ticks) {
-            case 200 -> mc.gui.setScreen(ProfilerScreen.onTab(null, "PLAYERS"));
+            case 200 -> mc.setScreen(ProfilerScreen.onTab(null, "PLAYERS"));
             case 236 -> park(mc);
             case 240 -> shot(mc, "1-players");
             case 244 -> {   // real mouse input through MouseHandler: move onto the first row, then press and release
-                var scr = mc.gui.screen();
+                var scr = mc.screen;
                 warp(mc, scr.width / 2.0, 46 + 26 + 13 + 12);
             }
             case 250 -> button(mc, 1);
@@ -116,72 +116,72 @@ final class SelfTest {
             case 256 -> log.info("[Player Profiler] SELFTEST real click on first player row -> {}", name(mc));
             case 262 -> park(mc);
             case 270 -> shot(mc, "1b-after-click");
-            case 275 -> mc.gui.setScreen(ProfilerScreen.onTab(null, "ALTS"));
+            case 275 -> mc.setScreen(ProfilerScreen.onTab(null, "ALTS"));
             case 326 -> park(mc);
             case 330 -> shot(mc, "2-alts");
             // rows: CONFIRMED, the seeded person, LIKELY, then the first pair
-            case 334 -> warp(mc, mc.gui.screen().width / 2.0, 46 + 14 + 12 + 3 * 24);
+            case 334 -> warp(mc, mc.screen.width / 2.0, 46 + 14 + 12 + 3 * 24);
             case 338 -> button(mc, 1);
             case 339 -> button(mc, 0);
             case 344 -> log.info("[Player Profiler] SELFTEST real click on first alt pair -> {}", name(mc));
             case 350 -> park(mc);
             case 360 -> shot(mc, "5-why");
-            case 365 -> mc.gui.setScreen(new PlayerScreen(null, st.get(A.toString())));
+            case 365 -> mc.setScreen(new PlayerScreen(null, st.get(A.toString())));
             case 405 -> park(mc);
             case 410 -> shot(mc, "3-player");
-            case 415 -> { if (mc.gui.screen() instanceof PlayerScreen ps) ps.mouseScrolled(ps.width / 2 - 60, 120, 0, -30); }
+            case 415 -> { if (mc.screen instanceof PlayerScreen ps) ps.mouseScrolled(ps.width / 2 - 60, 120, 0, -30); }
             case 425 -> shot(mc, "3b-player-scrolled");
-            case 428 -> { if (mc.gui.screen() instanceof PlayerScreen ps) ps.showAllForTest(); }
+            case 428 -> { if (mc.screen instanceof PlayerScreen ps) ps.showAllForTest(); }
             case 436 -> shot(mc, "3c-player-all-data");
-            case 437 -> { if (mc.gui.screen() instanceof PlayerScreen ps) ps.mouseScrolled(ps.width / 2.0, 150, 0, -12); }
+            case 437 -> { if (mc.screen instanceof PlayerScreen ps) ps.mouseScrolled(ps.width / 2.0, 150, 0, -12); }
             case 447 -> shot(mc, "3d-player-all-data-scrolled");
-            case 450 -> { if (mc.gui.screen() instanceof PlayerScreen ps) { ps.showOverviewForTest(); ps.mouseScrolled(ps.width / 2.0, 150, 0, 60); } }
+            case 450 -> { if (mc.screen instanceof PlayerScreen ps) { ps.showOverviewForTest(); ps.mouseScrolled(ps.width / 2.0, 150, 0, 60); } }
             case 456 -> clickTile(mc, "CHAT");
             case 458 -> button(mc, 1);
             case 459 -> button(mc, 0);
             case 464 -> log.info("[Player Profiler] SELFTEST real click on CHAT tile -> {}", name(mc));
             case 466 -> park(mc);
             case 472 -> shot(mc, "6-messages");
-            case 474 -> { if (mc.gui.screen() instanceof dev.profiler.gui.MessagesScreen ms) ms.searchForTest("ngl"); }
+            case 474 -> { if (mc.screen instanceof dev.profiler.gui.MessagesScreen ms) ms.searchForTest("ngl"); }
             case 480 -> shot(mc, "6b-messages-search");
-            case 482 -> { if (mc.gui.screen() != null) mc.gui.screen().onClose(); }
+            case 482 -> { if (mc.screen != null) mc.screen.onClose(); }
             case 486 -> clickTile(mc, "PING");
             case 488 -> button(mc, 1);
             case 489 -> button(mc, 0);
             case 494 -> log.info("[Player Profiler] SELFTEST real click on PING tile -> {}", name(mc));
             case 496 -> park(mc);
             case 504 -> shot(mc, "7-ping-match");
-            case 506 -> mc.gui.setScreen(new dev.profiler.gui.MatchScreen(null, "Played alongside", () -> dev.profiler.ui.Similar.together(st, st.get(A.toString()))));
+            case 506 -> mc.setScreen(new dev.profiler.gui.MatchScreen(null, "Played alongside", () -> dev.profiler.ui.Similar.together(st, st.get(A.toString()))));
             case 514 -> shot(mc, "7b-together");
-            case 516 -> mc.gui.setScreen(new dev.profiler.gui.MatchScreen(null, "Who says", () -> dev.profiler.ui.Similar.word(st, "ngl")));
+            case 516 -> mc.setScreen(new dev.profiler.gui.MatchScreen(null, "Who says", () -> dev.profiler.ui.Similar.word(st, "ngl")));
             case 524 -> shot(mc, "7c-word");
-            case 530 -> mc.gui.setScreen(ProfilerScreen.onTab(null, "SETTINGS"));
+            case 530 -> mc.setScreen(ProfilerScreen.onTab(null, "SETTINGS"));
             case 555 -> shot(mc, "4-settings");
-            case 558 -> { mc.gui.setScreen(ProfilerScreen.onTab(null, "PLAYERS")); ProfilerScreen.searchForTest("sputnic"); }
+            case 558 -> { mc.setScreen(ProfilerScreen.onTab(null, "PLAYERS")); ProfilerScreen.searchForTest("sputnic"); }
             case 566 -> shot(mc, "8-close-names");
             case 568 -> { ProfilerScreen.searchForTest("school"); }
             case 576 -> shot(mc, "8b-note-search");
-            case 578 -> { ProfilerScreen.searchForTest(""); mc.gui.setScreen(new dev.profiler.gui.NoteScreen(null, st.get(A.toString()))); }
+            case 578 -> { ProfilerScreen.searchForTest(""); mc.setScreen(new dev.profiler.gui.NoteScreen(null, st.get(A.toString()))); }
             case 586 -> shot(mc, "9-note");
-            case 588 -> mc.gui.setScreen(new PlayerScreen(null, st.get(M1.toString())));
+            case 588 -> mc.setScreen(new PlayerScreen(null, st.get(M1.toString())));
             case 616 -> shot(mc, "10-confirmed-player");
-            case 618 -> mc.gui.setScreen(new dev.profiler.gui.CompareScreen(null, st.get(M1.toString()), st.get(M2.toString())));
+            case 618 -> mc.setScreen(new dev.profiler.gui.CompareScreen(null, st.get(M1.toString()), st.get(M2.toString())));
             case 630 -> shot(mc, "11-confirmed-pair");
-            case 632 -> mc.gui.setScreen(new dev.profiler.gui.CompareScreen(null, st.get(A.toString()), st.get(M1.toString())));
+            case 632 -> mc.setScreen(new dev.profiler.gui.CompareScreen(null, st.get(A.toString()), st.get(M1.toString())));
             case 646 -> shot(mc, "12-not-enough-data");
             // the buttons that change what is stored, pressed without the real mouse
-            case 648 -> mc.gui.setScreen(new dev.profiler.gui.CompareScreen(null, st.get(A.toString()), st.get(C.toString())));
+            case 648 -> mc.setScreen(new dev.profiler.gui.CompareScreen(null, st.get(A.toString()), st.get(C.toString())));
             case 650 -> { press(mc, "Confirm alt"); log.info("[Player Profiler] SELFTEST Confirm alt -> confirmed {}", st.groups.same(A.toString(), C.toString())); }
             case 654 -> shot(mc, "13-just-confirmed");
             case 656 -> { press(mc, "Unconfirm"); log.info("[Player Profiler] SELFTEST Unconfirm -> confirmed {}", st.groups.same(A.toString(), C.toString())); }
-            case 658 -> mc.gui.setScreen(new dev.profiler.gui.NoteScreen(null, st.get(B.toString())));
+            case 658 -> mc.setScreen(new dev.profiler.gui.NoteScreen(null, st.get(B.toString())));
             case 660 -> {
-                for (var w : mc.gui.screen().children()) if (w instanceof net.minecraft.client.gui.components.EditBox e) e.setValue("typed note");
+                for (var w : mc.screen.children()) if (w instanceof net.minecraft.client.gui.components.EditBox e) e.setValue("typed note");
                 press(mc, "Done");
                 log.info("[Player Profiler] SELFTEST note Done -> {}", st.notes.of(B.toString()));
             }
             case 664 -> {
-                mc.gui.setScreen(null);
+                mc.setScreen(null);
                 log.info("[Player Profiler] SELFTEST DONE: profiles {}, collector errors {}, packets dropped {}",
                     st.size(), PlayerProfilerMod.collector().ticksWithError, dev.profiler.live.PacketTap.DROPPED.get());
             }
@@ -191,10 +191,10 @@ final class SelfTest {
     }
 
     private static String name(Minecraft mc) {
-        return mc.gui.screen() == null ? "no screen" : mc.gui.screen().getClass().getSimpleName();
+        return mc.screen == null ? "no screen" : mc.screen.getClass().getSimpleName();
     }
 
-    /** Moves the OS cursor to a GUI position; SDL reports the motion, so MouseHandler sees it like a real move. */
+    /** Moves the OS cursor to a GUI position; GLFW reports the motion, so MouseHandler sees it like a real move. */
     private static double qx, qy;
 
     private static void warp(Minecraft mc, double gx, double gy) {
@@ -203,7 +203,7 @@ final class SelfTest {
         if (QUIET) return;
         try {
             double sc = mc.getWindow().getGuiScale();
-            org.lwjgl.sdl.SDLMouse.SDL_WarpMouseInWindow(mc.getWindow().handle(), (float) (gx * sc), (float) (gy * sc));
+            org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().handle(), gx * sc, gy * sc);
         } catch (Throwable t) {
             PlayerProfilerMod.LOG.warn("[Player Profiler] SELFTEST warp failed", t);
         }
@@ -212,30 +212,26 @@ final class SelfTest {
     private static void park(Minecraft mc) { warp(mc, 1, 1); }
 
     private static void clickTile(Minecraft mc, String label) {
-        int[] c = mc.gui.screen() instanceof PlayerScreen ps ? ps.tileCenterForTest(label) : null;
+        int[] c = mc.screen instanceof PlayerScreen ps ? ps.tileCenterForTest(label) : null;
         if (c == null) { PlayerProfilerMod.LOG.warn("[Player Profiler] SELFTEST no {} tile on {}", label, name(mc)); return; }
         warp(mc, c[0], c[1]);
     }
 
-    /** Left button press (1) or release (0), through the game's own mouse handler. */
+    /** Left button press (1) or release (0), as the event the screen gets from a real click. */
     private static void button(Minecraft mc, int action) {
-        if (QUIET) {    // the event a real click becomes, without the real pointer
-            var s = mc.gui.screen();
-            if (s == null) return;
-            var e = new net.minecraft.client.input.MouseButtonEvent(qx, qy, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0));
-            if (action == 1) s.mouseClicked(e, false); else s.mouseReleased(e);
-            return;
-        }
-        mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0), action);
+        var s = mc.screen;
+        if (s == null) return;
+        var e = new net.minecraft.client.input.MouseButtonEvent(qx, qy, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0));
+        if (action == 1) s.mouseClicked(e, false); else s.mouseReleased(e);
     }
 
     /** Clicks the button with this label on the open screen, through the screen's own click handling. */
     private static void press(Minecraft mc, String label) {
-        var s = mc.gui.screen();
+        var s = mc.screen;
         for (var w : s.children()) if (w instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().equals(label)) {
             var e = new net.minecraft.client.input.MouseButtonEvent(b.getX() + b.getWidth() / 2.0, b.getY() + b.getHeight() / 2.0, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0));
             s.mouseClicked(e, false);
-            if (mc.gui.screen() == s) s.mouseReleased(e);
+            if (mc.screen == s) s.mouseReleased(e);
             return;
         }
         PlayerProfilerMod.LOG.error("[Player Profiler] SELFTEST no button {} on {}", label, name(mc));
@@ -246,7 +242,7 @@ final class SelfTest {
             Path dir = mc.gameDirectory.toPath().resolve("profiler-selftest");
             Files.createDirectories(dir);
             Path out = dir.resolve(name + ".png");
-            Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), image -> {
+            Screenshot.takeScreenshot(mc.getMainRenderTarget(), image -> {
                 try (image) {
                     image.writeToFile(out);
                     PlayerProfilerMod.LOG.info("[Player Profiler] SELFTEST screenshot {}", out);

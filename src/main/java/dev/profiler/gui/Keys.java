@@ -29,14 +29,14 @@ public final class Keys {
 
     public static void register() {
         KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("player-profiler", "main"));
-        openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.player-profiler.open_gui", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), cat));
-        lookAt = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.player-profiler.look_at", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), cat));
+        openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.player-profiler.open_gui", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), cat));
+        lookAt = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.player-profiler.look_at", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), cat));
     }
 
     /** Client thread, every tick. */
     public static void tick(Minecraft mc) {
         if (openGui == null) return;
-        while (openGui.consumeClick()) mc.gui.setScreen(new ProfilerScreen(null));
+        while (openGui.consumeClick()) mc.setScreen(new ProfilerScreen(null));
         while (lookAt.consumeClick()) {
             Player t = target(mc, 4.0);
             if (t == null) {
@@ -48,7 +48,7 @@ public final class Keys {
                 PlayerProfilerMod.say(Text.prefix().append(Component.literal("nothing recorded for " + t.getGameProfile().name() + " yet").withStyle(ChatFormatting.GRAY)));
                 continue;
             }
-            mc.gui.setScreen(new PlayerScreen(null, p));
+            mc.setScreen(new PlayerScreen(null, p));
         }
     }
 

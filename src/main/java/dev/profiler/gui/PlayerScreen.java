@@ -96,7 +96,7 @@ public final class PlayerScreen extends Screen {
         if (showAll) {
             doc = new DocView(panelL(), top(), panelW(), bottom() - top(), u -> {
                 PlayerProfile other = PlayerProfilerMod.store().get(u);
-                if (other != null && !u.equals(profile.uuid)) minecraft().gui.setScreen(new PlayerScreen(this, other));
+                if (other != null && !u.equals(profile.uuid)) minecraft().setScreen(new PlayerScreen(this, other));
             });
             doc.setDoc(data);
             addRenderableWidget(doc);
@@ -108,7 +108,7 @@ public final class PlayerScreen extends Screen {
         int bx = width / 2 - (3 * bw + 8) / 2;
         addRenderableWidget(Button.builder(Component.literal("Back"), b -> onClose()).bounds(bx, height - 26, bw, 20).build());
         addRenderableWidget(Button.builder(Component.literal(PlayerProfilerMod.store().notes.of(profile.uuid) == null ? "Add note" : "Edit note"),
-            b -> minecraft().gui.setScreen(new NoteScreen(this, profile))).bounds(bx + 2 * (bw + 4), height - 26, bw, 20)
+            b -> minecraft().setScreen(new NoteScreen(this, profile))).bounds(bx + 2 * (bw + 4), height - 26, bw, 20)
             .tooltip(Tooltip.create(Component.literal("A note only you see. The player search finds it too."))).build());
         Button names = Button.builder(Component.literal("Check name"), b -> lookupName())
             .bounds(bx + bw + 4, height - 26, bw, 20)
@@ -133,7 +133,7 @@ public final class PlayerScreen extends Screen {
                 if (other == null) continue;
                 rows.add(new Widgets.Rows.Row(Text.uuid(other.uuid), null, Component.literal(other.currentName()),
                     Component.literal(LinkScorer.dur((long) (other.presenceSeconds * 1000)) + " seen · " + Report.agoShort(other.lastSeen)).withColor(0x777777),
-                    null, null, () -> minecraft().gui.setScreen(new PlayerScreen(this, other))));
+                    null, null, () -> minecraft().setScreen(new PlayerScreen(this, other))));
             }
         }
         int likelyAt = rows.size();
@@ -148,7 +148,7 @@ public final class PlayerScreen extends Screen {
                 l.unknown() ? Component.literal("little data").withColor(Text.verdictColor(l)) : Text.tags(l, 3),
                 (l.unknown() ? Component.literal("?").withColor(Text.verdictColor(l))
                     : Component.literal(Text.pct(l.probability())).withColor(Text.pctColor(l.probability()))).append(Text.checksTag(l)),
-                Text.reasonLines(l), other == null ? null : () -> minecraft().gui.setScreen(new CompareScreen(this, profile, other))));
+                Text.reasonLines(l), other == null ? null : () -> minecraft().setScreen(new CompareScreen(this, profile, other))));
         }
         String none = as == null ? "loading..." : !dev.profiler.analysis.Analyzer.comparable(profile) ? "under 5 min together"
             : thinProfile ? "not enough data to tell" : "nobody above 1%";
@@ -177,10 +177,8 @@ public final class PlayerScreen extends Screen {
     // ------------------------------------------------------------------------------------------ render
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX();
-        int my = g.mouseY();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+        super.extractRenderState(g, mx, my, a);
         rescue.frame(this, mx, my);
         hits.clear();
         header(g);
@@ -347,7 +345,7 @@ public final class PlayerScreen extends Screen {
             PlayerProfile other = PlayerProfilerMod.store().get(fc.uuid());
             hits.add(x, y, s, s, List.of(Component.literal(fc.name()),
                     Component.literal(fc.n() + fc.unit()).withColor(0xAAAAAA)),
-                other == null ? null : () -> minecraft().gui.setScreen(new PlayerScreen(this, other)));
+                other == null ? null : () -> minecraft().setScreen(new PlayerScreen(this, other)));
             x += s + 4;
         }
         return y + s + 6;
@@ -377,12 +375,12 @@ public final class PlayerScreen extends Screen {
             case "HITS" -> new MatchScreen(this, "Fights of " + profile.currentName(), () -> dev.profiler.ui.Similar.fights(st, profile));
             default -> null;
         };
-        if (next != null) minecraft().gui.setScreen(next);
+        if (next != null) minecraft().setScreen(next);
     }
 
     private void openChip(Facts.Chip c) {
         var an = PlayerProfilerMod.analyzer();
-        minecraft().gui.setScreen(new MatchScreen(this, "\"" + c.text() + "\"", () -> dev.profiler.ui.Similar.chip(an, PlayerProfilerMod.store(), profile, c)));
+        minecraft().setScreen(new MatchScreen(this, "\"" + c.text() + "\"", () -> dev.profiler.ui.Similar.chip(an, PlayerProfilerMod.store(), profile, c)));
     }
 
     private final java.util.Map<String, int[]> tileRects = new java.util.HashMap<>();
@@ -432,6 +430,6 @@ public final class PlayerScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft().gui.setScreen(parent);
+        minecraft().setScreen(parent);
     }
 }

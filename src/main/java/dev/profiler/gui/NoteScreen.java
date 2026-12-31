@@ -44,10 +44,8 @@ public final class NoteScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX();
-        int my = g.mouseY();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+        super.extractRenderState(g, mx, my, a);
         rescue.frame(this, mx, my);
         int y = height / 2 - 10;
         Widgets.head(g, Text.uuid(profile.uuid), width / 2 - 8, y - 42, 16);
@@ -62,6 +60,6 @@ public final class NoteScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 }

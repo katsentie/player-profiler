@@ -56,8 +56,8 @@ public final class MatchScreen extends Screen {
         if (r != null) for (Similar.Match m : r.rows()) {
             PlayerProfile other = PlayerProfilerMod.store().get(m.uuid());
             Runnable click = other == null ? null : m.word() != null
-                ? () -> minecraft.gui.setScreen(new MessagesScreen(this, other, m.word()))
-                : () -> minecraft.gui.setScreen(new PlayerScreen(this, other));
+                ? () -> minecraft.setScreen(new MessagesScreen(this, other, m.word()))
+                : () -> minecraft.setScreen(new PlayerScreen(this, other));
             rows.add(new Widgets.Rows.Row(Text.uuid(m.uuid()), null, Component.literal(m.name()),
                 m.detail() == null || m.detail().isEmpty() ? null : Component.literal(m.detail()).withColor(0x777777),
                 Component.literal(m.value()).withColor(m.color()), null, click));
@@ -67,10 +67,8 @@ public final class MatchScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX();
-        int my = g.mouseY();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+        super.extractRenderState(g, mx, my, a);
         rescue.frame(this, mx, my);
         Similar.Result r = result;
         String t = r == null ? getTitle().getString() : r.title() + "  " + r.rows().size();
@@ -86,6 +84,6 @@ public final class MatchScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 }

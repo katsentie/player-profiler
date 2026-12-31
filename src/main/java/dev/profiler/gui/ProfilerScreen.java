@@ -65,7 +65,7 @@ public final class ProfilerScreen extends Screen {
 
     /** Dev selftest only: types into the search box of the open Players tab. */
     public static void searchForTest(String q) {
-        if (net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof ProfilerScreen s && s.search != null) s.search.setValue(q);
+        if (net.minecraft.client.Minecraft.getInstance().screen instanceof ProfilerScreen s && s.search != null) s.search.setValue(q);
     }
 
     public ProfilerScreen(Screen parent) {
@@ -193,7 +193,7 @@ public final class ProfilerScreen extends Screen {
         Component detail = aka.isEmpty() ? null : Component.literal("aka " + String.join(", ", aka)).withColor(0x777777);
         if (note != null) detail = Component.literal(note).withColor(Text.ACCENT).append(detail == null ? Component.empty() : Component.literal("  ").append(detail));
         return new Widgets.Rows.Row(Text.uuid(p.uuid), null, Component.literal(name), detail, null,
-            null, () -> minecraft.gui.setScreen(new PlayerScreen(this, p)), cols);
+            null, () -> minecraft.setScreen(new PlayerScreen(this, p)), cols);
     }
 
     // ------------------------------------------------------------------------------------------ alts
@@ -257,7 +257,7 @@ public final class ProfilerScreen extends Screen {
             List<Component> tip = Text.reasonLines(l);
             PlayerProfile pa = PlayerProfilerMod.store().get(l.a().uuid), pb = PlayerProfilerMod.store().get(l.b().uuid);
             rows.add(new Widgets.Rows.Row(Text.uuid(l.a().uuid), Text.uuid(l.b().uuid), title, Text.tags(l, 4), right, tip,
-                pa == null || pb == null ? null : () -> minecraft.gui.setScreen(new CompareScreen(this, pa, pb))));
+                pa == null || pb == null ? null : () -> minecraft.setScreen(new CompareScreen(this, pa, pb))));
         }
         list.setRows(rows);
     }
@@ -279,7 +279,7 @@ public final class ProfilerScreen extends Screen {
         List<String> ids = ps.stream().map(p -> p.uuid).toList();
         return new Widgets.Rows.Row(heads.get(0), heads.size() > 1 ? heads.get(1) : null, Component.literal(String.join(", ", names)),
             Component.literal(ps.size() + " accounts · " + LinkScorer.dur((long) (secs * 1000)) + " seen · " + Report.agoShort(last)).withColor(0x777777),
-            null, Widgets.lines(tip), () -> minecraft.gui.setScreen(new MatchScreen(this, "One person", () -> dev.profiler.ui.Similar.group(PlayerProfilerMod.store(), ids))),
+            null, Widgets.lines(tip), () -> minecraft.setScreen(new MatchScreen(this, "One person", () -> dev.profiler.ui.Similar.group(PlayerProfilerMod.store(), ids))),
             null, heads.size() > 2 ? List.copyOf(heads.subList(2, heads.size())) : List.of(), false);
     }
 
@@ -352,10 +352,8 @@ public final class ProfilerScreen extends Screen {
     // ------------------------------------------------------------------------------------------ render
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX();
-        int my = g.mouseY();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+        super.extractRenderState(g, mx, my, a);
         rescue.frame(this, mx, my);
         g.centeredText(font, Component.literal("Player Profiler"), width / 2, 8, 0xFFFFFFFF);
         if (tab == Tab.PLAYERS && hidden > 0)
@@ -392,6 +390,6 @@ public final class ProfilerScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 }
