@@ -1,6 +1,6 @@
 # Player Profiler
 
-A client-side Fabric mod for Minecraft 26.4.1. It keeps a profile of the players you meet, tracks each one by UUID so name changes don't matter, and points out accounts that may belong to the same person, with the reasons.
+A client-side Fabric mod for Minecraft 26.3. It keeps a profile of the players you meet, tracks each one by UUID so name changes don't matter, and points out accounts that may belong to the same person, with the reasons.
 
 ## Privacy
 
@@ -43,7 +43,7 @@ Needs JDK 25.
 ./gradlew build
 ```
 
-Put `build/libs/player-profiler-0.1.0.jar` in your `mods/` folder with [Fabric API](https://modrinth.com/mod/fabric-api). Mod Menu is optional.
+Put `build/libs/player-profiler-0.1.0+26.3.jar` in your `mods/` folder with [Fabric API](https://modrinth.com/mod/fabric-api). Mod Menu is optional.
 
 ## How alt matching works
 

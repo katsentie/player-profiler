@@ -36,9 +36,7 @@ public final class DocView extends AbstractWidget {
     private Font font() { return Minecraft.getInstance().font; }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor g) {
-        int mx = g.mouseX();
-        int my = g.mouseY();
+    protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
         int l = getX(), t = getY(), w = getWidth(), h = getHeight();
         hits.clear();
         DataDoc d = doc;

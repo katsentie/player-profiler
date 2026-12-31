@@ -1,10 +1,11 @@
 [versions]
-mod-version = "0.1.0"
+mod-version = "0.1.0+26.3"
 
 jdk = "25"
-minecraft = "26.4.1"
+minecraft = "26.3"
+minecraft-range = "~26.3"
 fabric-loader = "0.19.5"
-fabric-api = "0.170.1+26.4.1"
+fabric-api = "0.170.0+26.3"
 loom = "1.20.2"
 
 [libraries]
